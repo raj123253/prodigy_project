@@ -1,229 +1,120 @@
-// ===============================
-// Stopwatch Variables
-// ===============================
+let boxes = document.querySelectorAll(".box");
+let statusText = document.getElementById("status");
+let resetButton = document.getElementById("reset");
 
-let startTime = 0;
-let elapsedTime = 0;
-let timerInterval = null;
+let currentPlayer = "X";
+let gameActive = true;
 
-let lapNumber = 0;
+let winningPatterns = [
 
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
 
-// ===============================
-// Get HTML Elements
-// ===============================
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
 
-const hoursElement = document.getElementById("hours");
-const minutesElement = document.getElementById("minutes");
-const secondsElement = document.getElementById("seconds");
-const millisecondsElement = document.getElementById("milliseconds");
+    [0, 4, 8],
+    [2, 4, 6]
 
-const startButton = document.getElementById("startBtn");
-const pauseButton = document.getElementById("pauseBtn");
-const resetButton = document.getElementById("resetBtn");
-const lapButton = document.getElementById("lapBtn");
-
-const lapList = document.getElementById("lapList");
+];
 
 
-// ===============================
-// Format Time
-// ===============================
+boxes.forEach((box) => {
 
-function formatTime(time) {
+    box.addEventListener("click", () => {
 
-    return time < 10 ? "0" + time : time;
+        if (box.innerHTML !== "" || !gameActive) {
+            return;
+        }
 
-}
+        box.innerHTML = currentPlayer;
 
+        if (currentPlayer === "X") {
+            box.classList.add("x");
+        } else {
+            box.classList.add("o");
+        }
 
-// ===============================
-// Update Stopwatch Display
-// ===============================
+        checkWinner();
 
-function updateDisplay() {
+        if (gameActive) {
 
-    let totalMilliseconds = elapsedTime;
+            if (currentPlayer === "X") {
+                currentPlayer = "O";
+            } else {
+                currentPlayer = "X";
+            }
 
-    let hours = Math.floor(totalMilliseconds / (1000 * 60 * 60));
+            statusText.innerHTML = "Player " + currentPlayer + "'s Turn";
+        }
 
-    let minutes = Math.floor(
-        (totalMilliseconds % (1000 * 60 * 60))
-        / (1000 * 60)
-    );
+    });
 
-    let seconds = Math.floor(
-        (totalMilliseconds % (1000 * 60))
-        / 1000
-    );
-
-    let milliseconds = Math.floor(
-        (totalMilliseconds % 1000) / 10
-    );
+});
 
 
-    hoursElement.textContent = formatTime(hours);
+function checkWinner() {
 
-    minutesElement.textContent = formatTime(minutes);
+    for (let pattern of winningPatterns) {
 
-    secondsElement.textContent = formatTime(seconds);
+        let a = boxes[pattern[0]].innerHTML;
+        let b = boxes[pattern[1]].innerHTML;
+        let c = boxes[pattern[2]].innerHTML;
 
-    millisecondsElement.textContent =
-        formatTime(milliseconds);
+        if (a === "" || b === "" || c === "") {
+            continue;
+        }
 
-}
+        if (a === b && b === c) {
 
+            statusText.innerHTML =
+                "🎉 Player " + currentPlayer + " Wins!";
 
-// ===============================
-// Start Stopwatch
-// ===============================
+            gameActive = false;
 
-function startStopwatch() {
-
-    if (timerInterval !== null) {
-        return;
-    }
-
-    startTime = Date.now() - elapsedTime;
-
-    timerInterval = setInterval(function () {
-
-        elapsedTime = Date.now() - startTime;
-
-        updateDisplay();
-
-    }, 10);
-
-}
-
-
-// ===============================
-// Pause Stopwatch
-// ===============================
-
-function pauseStopwatch() {
-
-    clearInterval(timerInterval);
-
-    timerInterval = null;
-
-}
-
-
-// ===============================
-// Reset Stopwatch
-// ===============================
-
-function resetStopwatch() {
-
-    clearInterval(timerInterval);
-
-    timerInterval = null;
-
-    startTime = 0;
-
-    elapsedTime = 0;
-
-    lapNumber = 0;
-
-    updateDisplay();
-
-    lapList.innerHTML = "";
-
-}
-
-
-// ===============================
-// Lap Function
-// ===============================
-
-function recordLap() {
-
-    if (elapsedTime === 0) {
-
-        alert("Start the stopwatch before recording a lap.");
-
-        return;
+            return;
+        }
     }
 
 
-    lapNumber++;
+    let allFilled = true;
+
+    boxes.forEach((box) => {
+
+        if (box.innerHTML === "") {
+            allFilled = false;
+        }
+
+    });
 
 
-    let totalMilliseconds = elapsedTime;
+    if (allFilled) {
 
-    let hours = Math.floor(
-        totalMilliseconds / (1000 * 60 * 60)
-    );
+        statusText.innerHTML = "🤝 Match Draw!";
 
-    let minutes = Math.floor(
-        (totalMilliseconds % (1000 * 60 * 60))
-        / (1000 * 60)
-    );
-
-    let seconds = Math.floor(
-        (totalMilliseconds % (1000 * 60))
-        / 1000
-    );
-
-    let milliseconds = Math.floor(
-        (totalMilliseconds % 1000) / 10
-    );
-
-
-    let lapTime =
-        `${formatTime(hours)}:` +
-        `${formatTime(minutes)}:` +
-        `${formatTime(seconds)}:` +
-        `${formatTime(milliseconds)}`;
-
-
-    const listItem = document.createElement("li");
-
-
-    listItem.innerHTML = `
-        <span class="lap-number">
-            Lap ${lapNumber}
-        </span>
-
-        <span class="lap-time">
-            ${lapTime}
-        </span>
-    `;
-
-
-    lapList.prepend(listItem);
+        gameActive = false;
+    }
 
 }
 
 
-// ===============================
-// Button Events
-// ===============================
+resetButton.addEventListener("click", () => {
 
-startButton.addEventListener(
-    "click",
-    startStopwatch
-);
+    currentPlayer = "X";
 
-pauseButton.addEventListener(
-    "click",
-    pauseStopwatch
-);
+    gameActive = true;
 
-resetButton.addEventListener(
-    "click",
-    resetStopwatch
-);
+    statusText.innerHTML = "Player X's Turn";
 
-lapButton.addEventListener(
-    "click",
-    recordLap
-);
+    boxes.forEach((box) => {
 
+        box.innerHTML = "";
 
-// ===============================
-// Initial Display
-// ===============================
+        box.classList.remove("x");
+        box.classList.remove("o");
 
-updateDisplay();
+    });
+
+});

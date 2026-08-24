@@ -4,79 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Stopwatch | Prodigy Infotech</title>
+    <title>Tic Tac Toe Game</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="background">
-        <div class="circle circle1"></div>
-        <div class="circle circle2"></div>
-        <div class="circle circle3"></div>
-    </div>
+    <div class="container">
 
-    <main class="container">
+        <h1>🎮 Tic Tac Toe</h1>
 
-        <div class="card">
+        <p id="status">Player X's Turn</p>
 
-            <h1>⏱️ Stopwatch</h1>
+        <div class="game-board">
 
-            <p class="subtitle">
-                Task-02 • Prodigy Infotech
-            </p>
+            <button class="box"></button>
+            <button class="box"></button>
+            <button class="box"></button>
 
-            <div class="display">
+            <button class="box"></button>
+            <button class="box"></button>
+            <button class="box"></button>
 
-                <span id="hours">00</span>
-                <span>:</span>
-
-                <span id="minutes">00</span>
-                <span>:</span>
-
-                <span id="seconds">00</span>
-                <span>:</span>
-
-                <span id="milliseconds">00</span>
-
-            </div>
-
-            <div class="buttons">
-
-                <button id="startBtn" class="start">
-                    ▶ Start
-                </button>
-
-                <button id="pauseBtn" class="pause">
-                    ⏸ Pause
-                </button>
-
-                <button id="resetBtn" class="reset">
-                    🔄 Reset
-                </button>
-
-                <button id="lapBtn" class="lap">
-                    🏁 Lap
-                </button>
-
-            </div>
-
-            <div class="laps-section">
-
-                <h2>Lap Times</h2>
-
-                <ul id="lapList"></ul>
-
-            </div>
+            <button class="box"></button>
+            <button class="box"></button>
+            <button class="box"></button>
 
         </div>
 
-        <footer>
-            Built with HTML • CSS • JavaScript
-        </footer>
+        <button id="reset">New Game</button>
 
-    </main>
+    </div>
 
     <script src="script.js"></script>
 
