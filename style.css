@@ -5,68 +5,289 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-}
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
 
-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background: transparent;
     display: flex;
-    justify-content: space-between;
-    padding: 20px 50px;
-    transition: 0.3s;
-}
+    justify-content: center;
+    align-items: center;
 
-nav h2 {
+    background: linear-gradient(
+        135deg,
+        #16002f,
+        #32105f,
+        #061a40
+    );
+
     color: white;
+    overflow-x: hidden;
 }
 
-nav ul {
+
+/* Background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(5px);
+    opacity: 0.5;
+    animation: float 8s infinite ease-in-out;
+}
+
+.circle1 {
+    width: 300px;
+    height: 300px;
+    background: #7b2cff;
+    top: -100px;
+    left: -80px;
+}
+
+.circle2 {
+    width: 250px;
+    height: 250px;
+    background: #00c6ff;
+    bottom: -80px;
+    right: -50px;
+    animation-delay: 2s;
+}
+
+.circle3 {
+    width: 180px;
+    height: 180px;
+    background: #ff2fd1;
+    top: 40%;
+    right: 10%;
+    animation-delay: 4s;
+}
+
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 20px;
+}
+
+
+/* Stopwatch card */
+
+.card {
+    padding: 40px 30px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Heading */
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #cfc7ff;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+
+/* Timer */
+
+.display {
     display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 55px;
+    font-weight: bold;
+
+    margin-bottom: 35px;
+
+    letter-spacing: 2px;
+}
+
+#milliseconds {
+    font-size: 35px;
+    color: #7ddcff;
+}
+
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 35px;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+
+    border-radius: 12px;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.start {
+    background: #16a34a;
+}
+
+.pause {
+    background: #eab308;
+    color: #111;
+}
+
+.reset {
+    background: #dc2626;
+}
+
+.lap {
+    background: #2563eb;
+}
+
+
+/* Lap section */
+
+.laps-section {
+    text-align: left;
+
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.laps-section h2 {
+    text-align: center;
+
+    margin-bottom: 15px;
+
+    font-size: 22px;
+}
+
+#lapList {
     list-style: none;
 }
 
-nav ul li {
-    margin-left: 25px;
+#lapList li {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 15px;
+
+    margin-bottom: 8px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-left: 3px solid #7ddcff;
 }
 
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
+.lap-number {
+    font-weight: bold;
 }
 
-nav ul li a:hover {
-    color: yellow;
+.lap-time {
+    color: #7ddcff;
 }
 
-.scrolled {
-    background: black;
-}
 
-section {
-    height: 100vh;
-    padding: 150px 50px;
+/* Footer */
+
+footer {
     text-align: center;
+
+    margin-top: 20px;
+
+    color: #bbb;
+
+    font-size: 13px;
 }
 
-#home {
-    background: #3498db;
-    color: white;
+
+/* Animation */
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+
 }
 
-#about {
-    background: #f1f1f1;
-}
 
-#services {
-    background: #2ecc71;
-    color: white;
-}
+/* Mobile */
 
-#contact {
-    background: #34495e;
-    color: white;
+@media (max-width: 600px) {
+
+    .card {
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .display {
+        font-size: 38px;
+    }
+
+    #milliseconds {
+        font-size: 25px;
+    }
+
+    button {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
 }

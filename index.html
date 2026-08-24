@@ -3,41 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Landing Page</title>
+
+    <title>Stopwatch | Prodigy Infotech</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <nav id="navbar">
-        <h2>My Website</h2>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <div class="background">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+        <div class="circle circle3"></div>
+    </div>
 
-    <section id="home">
-        <h1>Welcome to My Website</h1>
-        <p>This is my responsive landing page.</p>
-    </section>
+    <main class="container">
 
-    <section id="about">
-        <h1>About Us</h1>
-        <p>We create beautiful websites.</p>
-    </section>
+        <div class="card">
 
-    <section id="services">
-        <h1>Our Services</h1>
-        <p>Web Design | Development | UI Design</p>
-    </section>
+            <h1>⏱️ Stopwatch</h1>
 
-    <section id="contact">
-        <h1>Contact Us</h1>
-        <p>Email: chourasiaraj940@gmail.com</p>
-    </section>
+            <p class="subtitle">
+                Task-02 • Prodigy Infotech
+            </p>
+
+            <div class="display">
+
+                <span id="hours">00</span>
+                <span>:</span>
+
+                <span id="minutes">00</span>
+                <span>:</span>
+
+                <span id="seconds">00</span>
+                <span>:</span>
+
+                <span id="milliseconds">00</span>
+
+            </div>
+
+            <div class="buttons">
+
+                <button id="startBtn" class="start">
+                    ▶ Start
+                </button>
+
+                <button id="pauseBtn" class="pause">
+                    ⏸ Pause
+                </button>
+
+                <button id="resetBtn" class="reset">
+                    🔄 Reset
+                </button>
+
+                <button id="lapBtn" class="lap">
+                    🏁 Lap
+                </button>
+
+            </div>
+
+            <div class="laps-section">
+
+                <h2>Lap Times</h2>
+
+                <ul id="lapList"></ul>
+
+            </div>
+
+        </div>
+
+        <footer>
+            Built with HTML • CSS • JavaScript
+        </footer>
+
+    </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
