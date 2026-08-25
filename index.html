@@ -4,38 +4,151 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tic Tac Toe Game</title>
+    <title>Weather App</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="background"></div>
 
-        <h1>🎮 Tic Tac Toe</h1>
+    <div class="weather-app">
 
-        <p id="status">Player X's Turn</p>
+        <!-- Header -->
+        <div class="header">
 
-        <div class="game-board">
+            <div>
+                <p class="live">LIVE WEATHER</p>
+                <h1>Weather App</h1>
+            </div>
 
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
+            <div class="weather-logo">
+                ☀️
+            </div>
 
         </div>
 
-        <button id="reset">New Game</button>
+
+        <!-- Search -->
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search any city..."
+            >
+
+            <button id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button id="locationBtn" class="location-button">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="loader"></div>
+            <p>Getting weather information...</p>
+        </div>
+
+
+        <!-- Error -->
+        <div id="error" class="error"></div>
+
+
+        <!-- Weather Information -->
+        <div id="weatherInfo" class="weather-info">
+
+            <div class="main-weather">
+
+                <div class="city-info">
+
+                    <h2 id="cityName">Delhi</h2>
+
+                    <p id="date">Loading...</p>
+
+                    <h3>
+                        <span id="temperature">--</span>°C
+                    </h3>
+
+                    <p id="condition">
+                        Weather condition
+                    </p>
+
+                </div>
+
+
+                <div class="weather-icon">
+
+                    <div id="icon">
+                        ☀️
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Weather Cards -->
+
+            <div class="weather-cards">
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        💧
+                    </div>
+
+                    <div>
+                        <p>Humidity</p>
+                        <h4 id="humidity">--%</h4>
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        💨
+                    </div>
+
+                    <div>
+                        <p>Wind Speed</p>
+                        <h4 id="wind">-- km/h</h4>
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        🌡️
+                    </div>
+
+                    <div>
+                        <p>Feels Like</p>
+                        <h4 id="feelsLike">--°C</h4>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
+
 
     <script src="script.js"></script>
 
